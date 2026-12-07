@@ -1,0 +1,1758 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101014">
+<title>Kodak's Space</title>
+
+<style>
+:root{
+  --bg:#0c0c10;--sidebar:#121218;--panel:#191920;
+  --panel2:#22222b;--panel3:#2b2b36;--line:#34343e;
+  --red:#ef414e;--red2:#a91d2b;--text:#f5f5f7;
+  --muted:#a4a4b0;--green:#44d69b;--gold:#ffd36a;
+  --shadow:0 18px 50px #0006;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;color:var(--text);
+  background:radial-gradient(ellipse at 75% -20%,#4a162055,transparent 45%),var(--bg);
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+button:disabled{opacity:.45;cursor:not-allowed}
+.hidden{display:none!important}
+.muted{color:var(--muted)}
+.small{font-size:11px}
+.eyebrow{
+  color:#ff7d86;font-size:10px;font-weight:900;
+  letter-spacing:1.5px;text-transform:uppercase;
+}
+.primary,.secondary,.danger{
+  border:1px solid transparent;border-radius:10px;
+  padding:10px 14px;font-weight:800;transition:.18s;
+}
+.primary{
+  color:white;background:linear-gradient(135deg,#fa5864,#be2536);
+  box-shadow:0 6px 18px #e52d3a35;
+}
+.primary:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.secondary{color:var(--text);background:var(--panel2);border-color:var(--line)}
+.secondary:hover{background:var(--panel3);border-color:#555563}
+.danger{color:white;background:#79212b;border-color:#a43c47}
+.danger:hover{background:#a32935}
+.icon-btn{
+  width:38px;height:38px;display:grid;place-items:center;
+  border:1px solid var(--line);border-radius:11px;
+  color:#e3e3e9;background:var(--panel2);font-size:17px;
+}
+.icon-btn:hover{background:var(--panel3)}
+input,textarea,select{
+  width:100%;padding:12px 13px;color:var(--text);
+  background:#101016;border:1px solid var(--line);
+  border-radius:10px;outline:none;
+}
+input:focus,textarea:focus,select:focus{
+  border-color:#db4651;box-shadow:0 0 0 3px #ed3d4b1e;
+}
+textarea{resize:vertical;min-height:85px}
+label{
+  display:block;margin:13px 0 6px;color:#c8c8d1;
+  font-size:12px;font-weight:800;
+}
+
+/* LOGIN */
+#auth{
+  width:min(430px,calc(100% - 28px));
+  margin:8vh auto;padding:30px;
+  border:1px solid #ffffff16;border-radius:23px;
+  background:linear-gradient(150deg,#201e27,#111116 75%);
+  box-shadow:var(--shadow);
+}
+.auth-logo{
+  width:55px;height:55px;display:grid;place-items:center;
+  margin-bottom:19px;border-radius:17px;
+  color:white;font-size:21px;font-weight:1000;
+  background:linear-gradient(140deg,#ff6470,#a31426);
+  box-shadow:0 8px 28px #ef344444;
+}
+#auth h1{font-size:30px;letter-spacing:-1px;margin:0}
+#auth h1 span{color:var(--red)}
+.auth-sub{color:var(--muted);font-size:13px;margin:8px 0 25px}
+.auth-form{display:grid;gap:9px}
+.auth-switch{text-align:center;color:var(--muted);font-size:12px;margin:17px 0 0}
+.link-btn{color:#ff8991;background:none;padding:0;font-weight:900}
+
+/* APP */
+#app{
+  display:grid;grid-template-columns:245px minmax(0,1fr);
+  height:100dvh;min-height:550px;overflow:hidden;
+}
+.sidebar{
+  display:flex;flex-direction:column;min-width:0;
+  padding:17px 13px 13px;
+  background:linear-gradient(180deg,#16161d,#101015);
+  border-right:1px solid var(--line);
+}
+.brand-row{display:flex;align-items:center;gap:11px;padding:2px 6px 22px}
+.brand-mark{
+  width:40px;height:40px;display:grid;place-items:center;
+  flex-shrink:0;border-radius:13px;color:white;
+  font-weight:1000;background:linear-gradient(135deg,#fa5c66,#a91629);
+  box-shadow:0 6px 18px #e52d3a40;
+}
+.brand-name{font-size:15px;font-weight:950;letter-spacing:-.4px}
+.brand-sub{font-size:9px;color:var(--muted);letter-spacing:1.3px;margin-top:2px}
+.nav-label{
+  padding:13px 9px 7px;color:#777783;
+  font-size:10px;font-weight:900;letter-spacing:1.4px;
+}
+.nav-list{display:grid;gap:4px}
+.nav-btn{
+  width:100%;display:flex;align-items:center;gap:12px;
+  padding:10px 11px;border:1px solid transparent;
+  border-radius:10px;background:transparent;
+  color:#bcbcc6;text-align:left;font-size:13px;font-weight:750;
+}
+.nav-btn:hover{background:#ffffff09;color:white}
+.nav-btn.active{
+  color:white;background:linear-gradient(90deg,#69212b66,#3a1b2360);
+  border-color:#a63a464d;
+}
+.nav-icon{width:20px;text-align:center;font-size:16px}
+.server-box{
+  display:flex;align-items:center;gap:10px;
+  padding:11px;margin:0 3px 8px;
+  border:1px solid var(--line);border-radius:11px;background:#ffffff05;
+}
+.server-dot{
+  width:9px;height:9px;border-radius:50%;
+  background:var(--red);box-shadow:0 0 12px #ed4355;
+}
+.server-box strong{font-size:12px}
+.server-box small{display:block;color:var(--muted);font-size:10px;margin-top:2px}
+.sidebar-spacer{flex:1;min-height:20px}
+.user-panel{
+  padding:10px;border:1px solid var(--line);
+  border-radius:14px;background:linear-gradient(145deg,#24232d,#18181f);
+}
+.user-panel-top{display:flex;align-items:center;gap:9px}
+.avatar{
+  width:38px;height:38px;flex-shrink:0;
+  display:grid;place-items:center;border-radius:13px;
+  color:white;background:linear-gradient(140deg,#8e2936,#3a1d2b);
+  font-weight:900;border:1px solid #ffffff19;
+}
+.user-panel-info{min-width:0;flex:1}
+.user-panel-info strong{display:block;font-size:12px;overflow:hidden;text-overflow:ellipsis}
+.user-panel-info small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+.user-panel-actions{display:flex;gap:6px;margin-top:10px}
+.user-panel-actions button{flex:1;padding:7px 5px;font-size:11px}
+
+/* MAIN AREA */
+.main-area{display:flex;flex-direction:column;min-width:0;min-height:0}
+.topbar{
+  min-height:66px;padding:0 21px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  background:#111116d9;backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.topbar-title{font-size:15px;font-weight:900}
+.topbar-sub{font-size:10px;color:var(--muted);margin-top:3px}
+.topbar-actions{display:flex;align-items:center;gap:7px}
+.topbar-actions button{font-size:12px}
+.workspace{flex:1;min-height:0;display:flex}
+#main-view{flex:1;min-width:0;min-height:0}
+.chat-layout{height:100%;display:flex;flex-direction:column}
+.channel-heading{padding:15px 21px 12px;border-bottom:1px solid #ffffff0b}
+.channel-heading h2{font-size:17px;margin:0}
+.channel-heading p{font-size:11px;color:var(--muted);margin:5px 0 0}
+.messages{
+  flex:1;min-height:0;overflow-y:auto;padding:19px 22px 14px;
+  scroll-behavior:smooth;
+}
+.messages::-webkit-scrollbar,.members-panel::-webkit-scrollbar{width:6px}
+.messages::-webkit-scrollbar-thumb,.members-panel::-webkit-scrollbar-thumb{
+  background:#41414b;border-radius:20px;
+}
+.message{
+  display:flex;gap:11px;padding:12px 10px;
+  margin:0 -10px 7px;border-radius:12px;transition:.15s;
+}
+.message:hover{background:#ffffff05}
+.message-avatar{
+  width:37px;height:37px;flex-shrink:0;
+  display:grid;place-items:center;border-radius:12px;
+  background:#29202b;font-size:15px;font-weight:900;
+}
+.message-body{min-width:0;flex:1}
+.message-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.message-name{font-size:13px;font-weight:900;cursor:pointer}
+.message-name:hover{color:#ff8a92}
+.message-time{font-size:10px;color:#777784;margin-left:4px}
+.message-text{
+  margin-top:4px;color:#d8d8e0;
+  font-size:13px;line-height:1.65;
+  overflow-wrap:anywhere;white-space:pre-wrap;
+}
+.message-text.announcement{
+  padding:8px 11px;border-left:3px solid var(--red);
+  border-radius:0 8px 8px 0;background:#571e2933;
+}
+.message-gif{
+  display:block;max-width:min(320px,100%);max-height:230px;
+  margin-top:9px;border:1px solid var(--line);border-radius:11px;
+}
+.message-tools{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px}
+.message-tools button{
+  padding:4px 8px;border:1px solid var(--line);
+  border-radius:8px;background:#ffffff06;color:#bcbcc7;font-size:10px;
+}
+.message-tools button:hover{background:var(--panel3)}
+.composer-wrap{padding:12px 19px 17px}
+.composer{
+  display:flex;align-items:flex-end;gap:8px;
+  padding:9px;border:1px solid #393944;
+  border-radius:15px;background:#191920;
+  box-shadow:0 8px 26px #0002;
+}
+.composer textarea{
+  flex:1;min-height:40px;max-height:130px;resize:none;
+  padding:10px 5px;background:transparent;border:0;
+  box-shadow:none;font-size:13px;
+}
+.composer textarea:focus{border:0;box-shadow:none}
+.send-btn{height:36px;padding:0 16px}
+.command-hint{padding:5px 5px 0;color:#777784;font-size:10px}
+
+/* MEMBERS */
+.members-panel{
+  width:220px;flex-shrink:0;padding:17px 13px;
+  overflow:auto;border-left:1px solid var(--line);
+  background:#111116a8;
+}
+.member-section-title{
+  margin:6px 6px 12px;color:#868693;
+  font-size:10px;font-weight:900;letter-spacing:1.2px;
+}
+.member-row{
+  display:flex;align-items:center;gap:9px;
+  padding:7px 6px;margin-bottom:3px;border-radius:9px;cursor:pointer;
+}
+.member-row:hover{background:#ffffff08}
+.member-avatar{
+  width:29px;height:29px;display:grid;place-items:center;
+  border-radius:10px;background:#2b2029;font-size:12px;font-weight:900;
+}
+.member-name{font-size:11px;font-weight:800;overflow-wrap:anywhere}
+.member-status{font-size:9px;color:var(--muted);margin-top:2px}
+.role-badges{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+.role-badge{
+  display:inline-flex;align-items:center;gap:4px;
+  padding:3px 6px;border-radius:6px;
+  font-size:9px;font-weight:900;letter-spacing:.3px;
+  background:#34343f;color:#e7e7ed;
+}
+.role-badge.owner{background:#792431;color:#ffd8dc}
+.role-badge.admin{background:#53327e;color:#e6d3ff}
+.role-badge.mod{background:#224d70;color:#cceaff}
+.role-badge.cosmetic{background:#49346b;color:#e8d8ff}
+
+/* PAGES */
+.page-view{height:100%;overflow:auto;padding:26px}
+.page-title{font-size:25px;letter-spacing:-.8px;font-weight:950;margin:0}
+.page-description{
+  max-width:690px;margin:7px 0 22px;
+  color:var(--muted);font-size:12px;line-height:1.6;
+}
+.section-heading{font-size:14px;font-weight:900;margin:24px 0 12px}
+.panel-card{
+  padding:17px;border:1px solid var(--line);
+  border-radius:15px;background:linear-gradient(145deg,#1d1d25,#15151b);
+}
+.cards-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:13px;
+}
+.shop-card{
+  position:relative;overflow:hidden;padding:17px;
+  border:1px solid #38333d;border-radius:16px;
+  background:linear-gradient(155deg,#25222d,#17171e 72%);
+  transition:transform .18s,border .18s;
+}
+.shop-card:hover{transform:translateY(-3px);border-color:#8e424b}
+.shop-card:before{
+  content:"";position:absolute;right:-32px;top:-38px;
+  width:110px;height:110px;border-radius:50%;
+  background:#e83b4b12;
+}
+.rank-symbol{
+  width:43px;height:43px;display:grid;place-items:center;
+  border-radius:14px;background:#ffffff0a;
+  border:1px solid #ffffff12;font-size:23px;margin-bottom:14px;
+}
+.shop-card h3{position:relative;margin:0;font-size:16px}
+.shop-card p{font-size:11px;color:var(--muted);line-height:1.5;min-height:34px}
+.shop-price{font-size:21px;font-weight:950;margin:14px 0 2px;color:#ff8b93}
+.shop-price small{font-size:10px;color:var(--muted);font-weight:700}
+.shop-card button{width:100%;margin-top:8px}
+.shop-owned{
+  display:inline-block;padding:4px 7px;border-radius:6px;
+  color:#8fe5bc;background:#163e2e;font-size:9px;font-weight:900;
+}
+.coin-panel{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:15px 17px;border:1px solid #59482b;
+  border-radius:14px;background:linear-gradient(100deg,#3b2a183d,#19171b);
+  margin-bottom:17px;
+}
+.coin-value{font-size:20px;font-weight:950;color:var(--gold)}
+.coin-value small{font-size:10px;color:#b9a77f}
+.two-column{
+  display:grid;grid-template-columns:minmax(0,1.4fr) minmax(220px,.8fr);gap:15px;
+}
+.profile-banner{
+  position:relative;height:150px;overflow:hidden;
+  border-radius:16px;margin-bottom:-28px;
+}
+.profile-banner:after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(0deg,#17171e99,transparent);
+}
+.profile-main{
+  position:relative;display:flex;align-items:flex-end;gap:13px;padding:0 18px;
+}
+.profile-large-avatar{
+  width:76px;height:76px;display:grid;place-items:center;
+  border:5px solid var(--panel);border-radius:23px;
+  background:linear-gradient(135deg,#a12b3a,#35202d);
+  font-size:28px;font-weight:950;
+}
+.profile-main h2{font-size:20px;margin:0 0 6px}
+.profile-info{padding:15px 18px 18px}
+.profile-info p{font-size:12px;line-height:1.7;color:#c4c4ce}
+.setting-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.setting-row>*{min-width:0}
+.game-card{
+  border:1px solid var(--line);border-radius:15px;
+  padding:18px;background:linear-gradient(145deg,#24232e,#15151b);
+}
+.game-icon{font-size:27px;margin-bottom:10px}
+.game-card h3{font-size:14px;margin:0 0 6px}
+.game-card p{font-size:11px;color:var(--muted);min-height:28px}
+.empty-state{
+  min-height:180px;display:grid;place-content:center;
+  text-align:center;color:var(--muted);gap:8px;
+}
+.empty-state strong{color:#ddd;font-size:14px}
+
+/* MODALS */
+#modal-root{position:relative;z-index:20}
+.modal-backdrop{
+  position:fixed;inset:0;display:grid;place-items:center;
+  padding:16px;background:#000b;backdrop-filter:blur(7px);
+}
+.modal{
+  width:min(520px,100%);max-height:90vh;overflow:auto;
+  padding:21px;border:1px solid #ffffff1b;border-radius:18px;
+  background:linear-gradient(150deg,#22212a,#15151c 75%);
+  box-shadow:var(--shadow);
+}
+.modal-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.modal h2{margin:0;font-size:19px}
+.modal-content{margin-top:14px}
+.modal-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.modal-actions button{flex:1}
+.modal-divider{border:0;border-top:1px solid var(--line);margin:17px 0}
+.toast{
+  position:fixed;left:50%;bottom:24px;z-index:50;
+  transform:translateX(-50%);padding:12px 17px;
+  border:1px solid #ffffff25;border-radius:11px;
+  background:#24242e;box-shadow:var(--shadow);
+  font-size:12px;font-weight:800;max-width:calc(100% - 30px);
+  text-align:center;
+}
+.emoji-menu{
+  display:flex;flex-wrap:wrap;gap:5px;
+  padding:10px;margin:0 19px 8px;
+  background:var(--panel2);border:1px solid var(--line);
+  border-radius:12px;
+}
+.emoji-menu button{font-size:19px;background:none;border:0;padding:5px}
+
+/* RESPONSIVE */
+@media(max-width:1050px){
+  .members-panel{width:185px}
+  #app{grid-template-columns:220px minmax(0,1fr)}
+}
+@media(max-width:820px){
+  #app{grid-template-columns:72px minmax(0,1fr)}
+  .sidebar{padding:14px 8px}
+  .brand-row{justify-content:center;padding:2px 0 20px}
+  .brand-copy,.nav-label,.nav-text,.server-box-copy,
+  .user-panel-info,.user-panel-actions{display:none}
+  .server-box{justify-content:center;padding:10px 4px}
+  .nav-btn{justify-content:center;padding:11px 4px}
+  .nav-btn .nav-icon{font-size:19px}
+  .user-panel{padding:8px 4px}
+  .user-panel-top{justify-content:center}
+  .user-panel .avatar{width:36px;height:36px}
+  .members-panel{display:none}
+}
+@media(max-width:560px){
+  #auth{margin:4vh auto;padding:23px}
+  .topbar{min-height:58px;padding:0 11px}
+  .topbar-sub{display:none}
+  .topbar-actions button{padding:8px;font-size:11px}
+  .page-view{padding:17px 14px}
+  .page-title{font-size:22px}
+  .messages{padding:14px 12px}
+  .composer-wrap{padding:8px}
+  .channel-heading{padding:12px}
+  .two-column{grid-template-columns:1fr}
+  .cards-grid{grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:9px}
+  .shop-card{padding:13px}
+  .shop-card h3{font-size:14px}
+  .setting-row{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<section id="auth">
+  <div class="auth-logo">KS</div>
+  <div class="eyebrow">Your space. Your people.</div>
+  <h1>Kodak's <span>Space</span></h1>
+  <p class="auth-sub">A place to chat, connect, and make it yours.</p>
+
+  <div id="login-box" class="auth-form">
+    <label for="login-name">Username</label>
+    <input id="login-name" placeholder="Enter your username" autocomplete="username">
+    <label for="login-pass">Password</label>
+    <input id="login-pass" type="password" placeholder="Enter your password" autocomplete="current-password">
+    <button class="primary" onclick="login()">Enter Kodak's Space</button>
+    <p class="auth-switch">New to the space? <button class="link-btn" onclick="showSignup()">Create an account</button></p>
+  </div>
+
+  <div id="signup-box" class="auth-form hidden">
+    <label for="signup-name">Choose a username</label>
+    <input id="signup-name" maxlength="20" placeholder="Username">
+    <label for="signup-pass">Create a password</label>
+    <input id="signup-pass" type="password" placeholder="At least 6 characters">
+    <button class="primary" onclick="signup()">Create account</button>
+    <p class="auth-switch">Already have an account? <button class="link-btn" onclick="showLogin()">Log in</button></p>
+  </div>
+</section>
+
+<section id="app" class="hidden">
+  <aside class="sidebar">
+    <div class="brand-row">
+      <div class="brand-mark">KS</div>
+      <div class="brand-copy">
+        <div class="brand-name">KODAK'S SPACE</div>
+        <div class="brand-sub">COMMUNITY HUB</div>
+      </div>
+    </div>
+
+    <div class="nav-label">WORKSPACE</div>
+    <div class="server-box">
+      <span class="server-dot"></span>
+      <div class="server-box-copy">
+        <strong id="server-name-label">General</strong>
+        <small>Community server</small>
+      </div>
+    </div>
+
+    <div class="nav-list">
+      <button id="nav-chat" class="nav-btn active" onclick="showChat()">
+        <span class="nav-icon">#</span><span class="nav-text">General chat</span>
+      </button>
+      <button id="nav-dms" class="nav-btn" onclick="openDMs()">
+        <span class="nav-icon">✉</span><span class="nav-text">Direct messages</span>
+      </button>
+    </div>
+
+    <div class="nav-label">DISCOVER</div>
+    <div class="nav-list">
+      <button id="nav-shop" class="nav-btn" onclick="openShop()">
+        <span class="nav-icon">✦</span><span class="nav-text">Ranks shop</span>
+      </button>
+      <button id="nav-games" class="nav-btn" onclick="openGames()">
+        <span class="nav-icon">🎮</span><span class="nav-text">Games</span>
+      </button>
+      <button id="nav-profile" class="nav-btn" onclick="openProfile()">
+        <span class="nav-icon">◉</span><span class="nav-text">My profile</span>
+      </button>
+      <button id="nav-owner" class="nav-btn hidden" onclick="openOwnerPanel()">
+        <span class="nav-icon">♛</span><span class="nav-text">Owner console</span>
+      </button>
+    </div>
+
+    <div class="sidebar-spacer"></div>
+
+    <div class="user-panel">
+      <div class="user-panel-top">
+        <div class="avatar" id="sidebar-avatar">K</div>
+        <div class="user-panel-info">
+          <strong id="sidebar-username">Member</strong>
+          <small id="sidebar-role">Member</small>
+        </div>
+      </div>
+      <div class="user-panel-actions">
+        <button class="secondary" onclick="openProfile()">Profile</button>
+        <button class="secondary" onclick="logout()">Log out</button>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main-area">
+    <header class="topbar">
+      <div>
+        <div class="topbar-title" id="topbar-title"># general</div>
+        <div class="topbar-sub" id="topbar-sub">The community starts here.</div>
+      </div>
+      <div class="topbar-actions">
+        <button class="secondary" onclick="openShop()">✦ Shop</button>
+        <button class="secondary" onclick="openProfile()">Profile</button>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <main id="main-view" class="chat-layout"></main>
+      <aside class="members-panel" id="members-panel">
+        <div class="member-section-title">MEMBERS</div>
+        <div id="member-list"></div>
+      </aside>
+    </div>
+  </main>
+</section>
+
+<div id="modal-root"></div>
+<div id="toast-root"></div>
+
+<script>
+const APP_BUILD="2026-12-07-published-1";
+const DB_KEY="kodaks_space_elevated_v1";
+const OLD_DB_KEY="kodaks_space_rebuilt_v1";
+
+const OWNER_NAMES=["vanzabest123","kodak"];
+
+const RANKS=[
+  {name:"VIP",icon:"⭐",price:500,description:"A little extra shine for your profile."},
+  {name:"Butterfly",icon:"🦋",price:700,description:"A colorful rank with its own style."},
+  {name:"Shadow",icon:"🌑",price:900,description:"A darker look for your name."},
+  {name:"King",icon:"👑",price:1200,description:"Make your profile stand out."},
+  {name:"Queen",icon:"👸",price:1200,description:"A royal touch for your profile."},
+  {name:"Elite",icon:"💎",price:1500,description:"A premium-looking profile badge."},
+  {name:"Knight",icon:"⚔️",price:1000,description:"A bold badge for your username."},
+  {name:"Angel",icon:"😇",price:1300,description:"A bright and polished profile style."},
+  {name:"Devil",icon:"😈",price:1300,description:"A fiery badge for your username."}
+];
+
+const GAMES=[
+  {name:"Game Collection",icon:"🕹️",description:"Open the game collection.",url:"https://storage.googleapis.com/edurpu/index.html"},
+  {name:"Battle Royale",icon:"⚔️",description:"Jump into a battle royale game.",url:"https://d1imv5hmyw4kfp.cloudfront.net/2024/su-battle-royale/index.html#"},
+  {name:"Butterfly",icon:"🦋",description:"Visit the Butterfly game.",url:"https://drive.getbutterfly.com/"},
+  {name:"Codedex",icon:"💻",description:"Explore Codedex.",url:"https://rhknchiavwdc0itqtgtn.codedex.me/"}
+];
+
+const EMOJIS=["😀","😂","🥹","😍","😎","😭","🤔","🔥","❤️","💀","👑","⭐","🎉","🦋","😈","😇","💎","⚔️","🙌","👍","👀","💯","🚀","🎮"];
+
+let db=loadDatabase();
+let currentUser=null;
+let activePage="chat";
+let activeDMKey=null;
+let toastTimer=null;
+
+function freshDatabase(){
+  return {
+    users:[],
+    servers:[{id:"general",name:"General",messages:[],members:[],bans:[],kicked:[]}],
+    dms:[]
+  };
+}
+
+function loadDatabase(){
+  try{
+    let raw=localStorage.getItem(DB_KEY);
+    if(!raw)raw=localStorage.getItem(OLD_DB_KEY);
+    if(raw){
+      const parsed=JSON.parse(raw);
+      if(parsed&&Array.isArray(parsed.users)&&Array.isArray(parsed.servers)){
+        parsed.dms||=[];
+        parsed.users.forEach(normalizeUser);
+        parsed.servers.forEach(normalizeServer);
+        if(!parsed.servers.length)parsed.servers=freshDatabase().servers;
+        return parsed;
+      }
+    }
+  }catch(error){console.warn("Unable to load saved data.",error)}
+  return freshDatabase();
+}
+
+function normalizeUser(user){
+  user.coins=Number.isFinite(Number(user.coins))?Number(user.coins):1000;
+  user.bio||="";
+  user.pronouns||="";
+  user.avatar||="";
+  user.banner||="red";
+  user.shopRanks=Array.isArray(user.shopRanks)?user.shopRanks:[];
+  user.staffRole=["Member","Moderator","Admin"].includes(user.staffRole)?user.staffRole:"Member";
+  user.shopRanks=user.shopRanks.filter(r=>RANKS.some(x=>x.name===r.name));
+  return user;
+}
+
+function normalizeServer(server){
+  server.messages=Array.isArray(server.messages)?server.messages:[];
+  server.members=Array.isArray(server.members)?server.members:[];
+  server.bans=Array.isArray(server.bans)?server.bans:[];
+  server.kicked=Array.isArray(server.kicked)?server.kicked:[];
+  return server;
+}
+
+function saveDatabase(){
+  try{localStorage.setItem(DB_KEY,JSON.stringify(db))}
+  catch(error){toast("Unable to save your changes.")}
+}
+
+function safeText(value){
+  return String(value??"").replace(/[&<>"']/g,char=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[char]));
+}
+function safeAttr(value){return safeText(value)}
+function findUser(name){
+  return db.users.find(user=>user.name.toLowerCase()===String(name).toLowerCase());
+}
+function isOwner(user=currentUser){
+  return !!user&&OWNER_NAMES.includes(user.name.toLowerCase());
+}
+function staffRole(user){
+  if(!user)return "Member";
+  if(isOwner(user))return "Owner";
+  return user.staffRole||"Member";
+}
+function getServer(){return db.servers.find(s=>s.id==="general")||db.servers[0]}
+function initials(name){return String(name||"?").slice(0,1).toUpperCase()}
+function avatarFor(user){return user?.avatar||initials(user?.name)}
+
+function activeShopRanks(user){
+  if(!user)return [];
+  const before=(user.shopRanks||[]).length;
+  user.shopRanks=(user.shopRanks||[]).filter(rank=>rank.expires===0||rank.expires>Date.now());
+  if(before!==user.shopRanks.length)saveDatabase();
+  return user.shopRanks;
+}
+
+function roleBadges(user){
+  if(!user)return "";
+  if(isOwner(user))return '<span class="role-badge owner">♛ OWNER</span>';
+  let html="";
+  if(user.staffRole==="Admin")html+='<span class="role-badge admin">ADMIN</span>';
+  if(user.staffRole==="Moderator")html+='<span class="role-badge mod">MOD</span>';
+  activeShopRanks(user).forEach(rank=>{
+    const data=RANKS.find(item=>item.name===rank.name);
+    if(data)html+=`<span class="role-badge cosmetic">${data.icon} ${safeText(data.name)}</span>`;
+  });
+  return html;
+}
+
+function toast(message){
+  const root=document.getElementById("toast-root");
+  root.innerHTML=`<div class="toast">${safeText(message)}</div>`;
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>root.innerHTML="",2800);
+}
+
+/* AUTHENTICATION */
+
+function showLogin(){
+  document.getElementById("login-box").classList.remove("hidden");
+  document.getElementById("signup-box").classList.add("hidden");
+}
+function showSignup(){
+  document.getElementById("login-box").classList.add("hidden");
+  document.getElementById("signup-box").classList.remove("hidden");
+}
+
+function hashFallback(value){
+  let hash=2166136261;
+  for(let i=0;i<value.length;i++){
+    hash^=value.charCodeAt(i);
+    hash=Math.imul(hash,16777619);
+  }
+  return "local-"+(hash>>>0).toString(16);
+}
+
+async function createPasswordRecord(password){
+  if(window.crypto?.subtle&&window.crypto?.getRandomValues){
+    const salt=crypto.getRandomValues(new Uint8Array(16));
+    const key=await crypto.subtle.importKey(
+      "raw",new TextEncoder().encode(password),"PBKDF2",false,["deriveBits"]
+    );
+    const bits=await crypto.subtle.deriveBits(
+      {name:"PBKDF2",salt,iterations:120000,hash:"SHA-256"},key,256
+    );
+    const hash=Array.from(new Uint8Array(bits)).map(b=>b.toString(16).padStart(2,"0")).join("");
+    const saltHex=Array.from(salt).map(b=>b.toString(16).padStart(2,"0")).join("");
+    return {passwordHash:hash,passwordSalt:saltHex};
+  }
+  return {passwordHash:hashFallback(password),passwordSalt:"local"};
+}
+
+async function verifyPassword(user,password){
+  if(user.passwordHash){
+    if(user.passwordSalt==="local")return user.passwordHash===hashFallback(password);
+    if(!window.crypto?.subtle)return false;
+    try{
+      const salt=new Uint8Array(user.passwordSalt.match(/.{2}/g).map(x=>parseInt(x,16)));
+      const key=await crypto.subtle.importKey(
+        "raw",new TextEncoder().encode(password),"PBKDF2",false,["deriveBits"]
+      );
+      const bits=await crypto.subtle.deriveBits(
+        {name:"PBKDF2",salt,iterations:120000,hash:"SHA-256"},key,256
+      );
+      const hash=Array.from(new Uint8Array(bits)).map(b=>b.toString(16).padStart(2,"0")).join("");
+      return hash===user.passwordHash;
+    }catch(error){return false}
+  }
+  if(typeof user.password==="string"&&user.password===password){
+    const record=await createPasswordRecord(password);
+    Object.assign(user,record);
+    delete user.password;
+    saveDatabase();
+    return true;
+  }
+  return false;
+}
+
+async function signup(){
+  const name=document.getElementById("signup-name").value.trim();
+  const password=document.getElementById("signup-pass").value;
+
+  if(!/^[a-zA-Z0-9_]{3,20}$/.test(name)){
+    toast("Use 3–20 letters, numbers, or underscores.");
+    return;
+  }
+  if(password.length<6){
+    toast("Your password must be at least 6 characters.");
+    return;
+  }
+  if(findUser(name)){
+    toast("That username is already taken.");
+    return;
+  }
+
+  /* Owner accounts must be provisioned by the site administrator. */
+  if(OWNER_NAMES.includes(name.toLowerCase())){
+    toast("This username is reserved.");
+    return;
+  }
+
+  const record=await createPasswordRecord(password);
+  const user={
+    name,...record,coins:1000,bio:"",pronouns:"",avatar:"",
+    banner:"red",shopRanks:[],staffRole:"Member",
+    lastCoinAt:0,lastDailyAt:0
+  };
+
+  db.users.push(user);
+  const server=getServer();
+  if(!server.bans.includes(name)&&!server.kicked.includes(name))server.members.push(name);
+  saveDatabase();
+  currentUser=user;
+  launchApp();
+}
+
+async function login(){
+  const name=document.getElementById("login-name").value.trim();
+  const password=document.getElementById("login-pass").value;
+  const user=findUser(name);
+  if(!user||!(await verifyPassword(user,password))){
+    toast("Username or password is incorrect.");
+    return;
+  }
+  normalizeUser(user);
+  currentUser=user;
+  launchApp();
+}
+
+function logout(){
+  currentUser=null;
+  activeDMKey=null;
+  document.getElementById("app").classList.add("hidden");
+  document.getElementById("auth").classList.remove("hidden");
+  closeModal();
+  showLogin();
+}
+
+/* APPLICATION */
+
+function launchApp(){
+  document.getElementById("auth").classList.add("hidden");
+  document.getElementById("app").classList.remove("hidden");
+
+  const server=getServer();
+  if(server.bans.includes(currentUser.name)){
+    toast("You are banned from this server.");
+    logout();
+    return;
+  }
+
+  if(!server.kicked.includes(currentUser.name)&&!server.members.includes(currentUser.name)){
+    server.members.push(currentUser.name);
+  }
+
+  saveDatabase();
+  renderApp();
+  showChat();
+}
+
+function setNavActive(id){
+  ["nav-chat","nav-dms","nav-shop","nav-games","nav-profile","nav-owner"]
+    .forEach(key=>document.getElementById(key)?.classList.toggle("active",key===id));
+}
+
+function setHeader(title,subtitle){
+  document.getElementById("topbar-title").textContent=title;
+  document.getElementById("topbar-sub").textContent=subtitle||"";
+}
+
+function updateSidebar(){
+  document.getElementById("sidebar-username").textContent=currentUser.name;
+  document.getElementById("sidebar-role").textContent=staffRole(currentUser);
+  document.getElementById("sidebar-avatar").textContent=avatarFor(currentUser);
+  document.getElementById("nav-owner").classList.toggle("hidden",!isOwner());
+}
+
+function renderApp(){
+  updateSidebar();
+  document.getElementById("server-name-label").textContent=getServer().name;
+  renderMembers();
+}
+
+/* CHAT */
+
+function showChat(){
+  activePage="chat";
+  activeDMKey=null;
+  setNavActive("nav-chat");
+  setHeader("# general","The community starts here.");
+  document.getElementById("members-panel").classList.remove("hidden");
+
+  document.getElementById("main-view").className="chat-layout";
+  document.getElementById("main-view").innerHTML=`
+    <div class="channel-heading">
+      <h2># general</h2>
+      <p>Say hello, share something, and hang out.</p>
+    </div>
+    <div id="messages" class="messages"></div>
+    <div id="emoji-menu" class="emoji-menu hidden"></div>
+    <div class="composer-wrap">
+      <div class="composer">
+        <button class="icon-btn" title="Add emoji" onclick="toggleEmoji()">☺</button>
+        <button class="icon-btn" title="Add GIF URL" onclick="addGif()">GIF</button>
+        <textarea id="message-input" rows="1" placeholder="Message #general..."></textarea>
+        <button class="primary send-btn" onclick="sendMessage()">Send</button>
+      </div>
+      <div class="command-hint">Tip: type <strong>/help</strong> to see available commands.</div>
+    </div>`;
+  renderMessages();
+  renderMembers();
+}
+
+function renderMembers(){
+  const root=document.getElementById("member-list");
+  if(!root)return;
+  const members=getServer().members;
+  const sorted=[...members].sort((a,b)=>{
+    const ua=findUser(a),ub=findUser(b);
+    return (isOwner(ub)?1:0)-(isOwner(ua)?1:0)||a.localeCompare(b);
+  });
+  root.innerHTML=sorted.map(name=>{
+    const user=findUser(name);
+    if(!user)return "";
+    return `
+      <div class="member-row" onclick="openMember('${safeAttr(name)}')">
+        <div class="member-avatar">${safeText(avatarFor(user))}</div>
+        <div style="min-width:0">
+          <div class="member-name">${safeText(user.name)}</div>
+          <div class="member-status">${safeText(staffRole(user))}</div>
+          <div class="role-badges">${roleBadges(user)}</div>
+        </div>
+      </div>`;
+  }).join("")||'<p class="muted small">No members yet.</p>';
+}
+
+function renderMessages(){
+  const root=document.getElementById("messages");
+  if(!root)return;
+  const messages=getServer().messages||[];
+
+  root.innerHTML=messages.map((message,index)=>{
+    if(message.type==="system"){
+      return `<div class="message"><div class="message-body">
+        <div class="message-text" style="color:#aaa">${safeText(message.text)}</div>
+      </div></div>`;
+    }
+
+    const user=findUser(message.user);
+    const own=message.user===currentUser.name;
+    const canEdit=own||isOwner();
+    const reactions=message.reactions||{};
+    const reactionHTML=Object.entries(reactions).map(([emoji,names])=>{
+      const count=Array.isArray(names)?names.length:Number(names)||0;
+      return count?`<button onclick="toggleReaction(${index},'${safeAttr(emoji)}')">${safeText(emoji)} ${count}</button>`:"";
+    }).join("");
+
+    return `
+      <article class="message">
+        <div class="message-avatar">${safeText(avatarFor(user)||initials(message.user))}</div>
+        <div class="message-body">
+          <div class="message-meta">
+            <span class="message-name" onclick="openMember('${safeAttr(message.user)}')">${safeText(message.user)}</span>
+            ${user?roleBadges(user):""}
+            <span class="message-time">${new Date(message.time).toLocaleString()}</span>
+          </div>
+          <div class="message-text ${message.type==="announcement"?"announcement":""}">${safeText(message.text)}</div>
+          ${message.gif?`<img class="message-gif" src="${safeAttr(message.gif)}" alt="Shared GIF" loading="lazy">`:""}
+          <div class="message-tools">
+            <button onclick="toggleReaction(${index},'❤️')">❤️</button>
+            <button onclick="toggleReaction(${index},'😂')">😂</button>
+            <button onclick="toggleReaction(${index},'🔥')">🔥</button>
+            ${reactionHTML}
+            ${canEdit?`<button onclick="editMessage(${index})">Edit</button><button onclick="deleteMessage(${index})">Delete</button>`:""}
+          </div>
+        </div>
+      </article>`;
+  }).join("");
+
+  root.scrollTop=root.scrollHeight;
+}
+
+function systemMessage(text){
+  getServer().messages.push({type:"system",text,time:Date.now()});
+  saveDatabase();
+  if(activePage==="chat")renderMessages();
+}
+
+function sendMessage(){
+  const input=document.getElementById("message-input");
+  if(!input)return;
+  const text=input.value.trim();
+  if(!text)return;
+
+  if(text.startsWith("/")){
+    input.value="";
+    runCommand(text);
+    return;
+  }
+
+  const server=getServer();
+  if(server.bans.includes(currentUser.name)){
+    toast("You cannot send messages here.");
+    return;
+  }
+
+  server.messages.push({
+    user:currentUser.name,text,time:Date.now(),
+    type:"message",reactions:{}
+  });
+
+  const now=Date.now();
+  if(!currentUser.lastCoinAt||now-currentUser.lastCoinAt>=30000){
+    currentUser.coins++;
+    currentUser.lastCoinAt=now;
+  }
+
+  input.value="";
+  saveDatabase();
+  renderMessages();
+  renderMembers();
+}
+
+function editMessage(index){
+  const message=getServer().messages[index];
+  if(!message||(message.user!==currentUser.name&&!isOwner()))return;
+  const value=prompt("Edit your message:",message.text);
+  if(value===null)return;
+  message.text=value.trim();
+  saveDatabase();
+  renderMessages();
+}
+
+function deleteMessage(index){
+  const message=getServer().messages[index];
+  if(!message||(message.user!==currentUser.name&&!isOwner()))return;
+  if(!confirm("Delete this message?"))return;
+  getServer().messages.splice(index,1);
+  saveDatabase();
+  renderMessages();
+}
+
+function toggleReaction(index,emoji){
+  const message=getServer().messages[index];
+  if(!message)return;
+  message.reactions||={};
+  message.reactions[emoji]||=[];
+  const names=message.reactions[emoji];
+  const position=names.indexOf(currentUser.name);
+  if(position>=0)names.splice(position,1);
+  else names.push(currentUser.name);
+  if(!names.length)delete message.reactions[emoji];
+  saveDatabase();
+  renderMessages();
+}
+
+function toggleEmoji(){
+  const menu=document.getElementById("emoji-menu");
+  if(!menu)return;
+  menu.classList.toggle("hidden");
+  menu.innerHTML=EMOJIS.map(emoji=>
+    `<button onclick="insertEmoji('${emoji}')">${emoji}</button>`
+  ).join("");
+}
+
+function insertEmoji(emoji){
+  const input=document.getElementById("message-input");
+  if(!input)return;
+  input.value+=emoji;
+  input.focus();
+}
+
+function addGif(){
+  const url=prompt("Paste a direct GIF image URL (https://)");
+  if(!url)return;
+  if(!/^https:\/\/.+/i.test(url)){
+    toast("Please use an https:// image URL.");
+    return;
+  }
+  getServer().messages.push({
+    user:currentUser.name,text:"Shared a GIF",gif:url,
+    time:Date.now(),type:"message",reactions:{}
+  });
+  saveDatabase();
+  renderMessages();
+}
+
+/* COMMANDS */
+
+function requireOwner(){
+  if(isOwner())return true;
+  systemMessage("That command is reserved for the Owners.");
+  return false;
+}
+
+function runCommand(raw){
+  const parts=raw.trim().split(/\s+/);
+  const command=parts.shift().toLowerCase();
+  const args=parts;
+
+  if(command==="/help"){
+    let help="/help — commands\n/shop — ranks shop\n/balance — view coins";
+    if(isOwner()){
+      help+="\n/grant username rank [24h]\n/remove-ranks username\n/role username Member|Moderator|Admin\n/coins username amount\n/kick username\n/ban username\n/unban username\n/clear\n/announce message\n/delete-server";
+    }
+    systemMessage(help);
+    return;
+  }
+
+  if(command==="/shop"){openShop();return}
+  if(command==="/balance"){toast("Your balance: "+currentUser.coins+" coins");return}
+
+  if(command==="/grant"){
+    if(!requireOwner())return;
+    const user=findUser(args[0]);
+    const rank=RANKS.find(r=>r.name.toLowerCase()===String(args[1]||"").toLowerCase());
+    const temporary=String(args[2]||"").toLowerCase()==="24h";
+    if(!user||!rank){systemMessage("Usage: /grant username rank [24h]");return}
+    grantCosmetic(user,rank.name,temporary);
+    systemMessage(user.name+" was granted "+rank.name+(temporary?" for 24 hours":" permanently")+".");
+    renderMembers();
+    return;
+  }
+
+  if(command==="/remove-ranks"){
+    if(!requireOwner())return;
+    const user=findUser(args[0]);
+    if(!user){systemMessage("User not found.");return}
+    user.shopRanks=[];
+    saveDatabase();
+    systemMessage("Shop ranks removed from "+user.name+".");
+    renderMembers();
+    return;
+  }
+
+  if(command==="/role"){
+    if(!requireOwner())return;
+    const user=findUser(args[0]),role=args[1];
+    if(!user||!["Member","Moderator","Admin"].includes(role)){
+      systemMessage("Usage: /role username Member|Moderator|Admin");
+      return;
+    }
+    if(isOwner(user)){systemMessage("Owner permissions are protected.");return}
+    user.staffRole=role;
+    saveDatabase();
+    systemMessage(user.name+" is now "+role+".");
+    renderMembers();
+    return;
+  }
+
+  if(command==="/coins"){
+    if(!requireOwner())return;
+    const user=findUser(args[0]),amount=Number(args[1]);
+    if(!user||!Number.isInteger(amount)||amount<0||amount>1000000){
+      systemMessage("Usage: /coins username amount");
+      return;
+    }
+    user.coins=amount;
+    saveDatabase();
+    systemMessage(user.name+"'s balance is now "+amount+" coins.");
+    return;
+  }
+
+  if(command==="/kick"||command==="/ban"){
+    if(!requireOwner())return;
+    moderateMember(command.slice(1),args[0]);
+    return;
+  }
+
+  if(command==="/unban"){
+    if(!requireOwner())return;
+    const server=getServer(),name=args[0];
+    const index=server.bans.findIndex(n=>n.toLowerCase()===String(name).toLowerCase());
+    if(index<0){systemMessage("That user is not banned.");return}
+    server.bans.splice(index,1);
+    saveDatabase();
+    systemMessage(name+" was unbanned.");
+    return;
+  }
+
+  if(command==="/clear"){
+    if(!requireOwner())return;
+    if(!confirm("Clear all messages in #general?"))return;
+    getServer().messages=[];
+    saveDatabase();
+    renderMessages();
+    return;
+  }
+
+  if(command==="/announce"){
+    if(!requireOwner())return;
+    const announcement=args.join(" ").trim();
+    if(!announcement){systemMessage("Usage: /announce your announcement");return}
+    getServer().messages.push({
+      user:currentUser.name,text:announcement,
+      type:"announcement",time:Date.now(),reactions:{}
+    });
+    saveDatabase();
+    renderMessages();
+    return;
+  }
+
+  if(command==="/delete-server"){
+    if(!requireOwner())return;
+    deleteServer();
+    return;
+  }
+
+  systemMessage("Unknown command. Type /help to see available commands.");
+}
+
+function moderateMember(action,name){
+  const user=findUser(name);
+  if(!user){systemMessage("User not found.");return}
+  if(isOwner(user)){systemMessage("You cannot moderate an Owner.");return}
+
+  const server=getServer();
+  server.members=server.members.filter(n=>n.toLowerCase()!==user.name.toLowerCase());
+  if(action==="ban"){
+    if(!server.bans.includes(user.name))server.bans.push(user.name);
+    systemMessage(user.name+" was banned from this server.");
+  }else{
+    if(!server.kicked.includes(user.name))server.kicked.push(user.name);
+    systemMessage(user.name+" was removed from this server.");
+  }
+  saveDatabase();
+  renderMembers();
+}
+
+/* RANKS SHOP */
+
+function openShop(){
+  activePage="shop";
+  setNavActive("nav-shop");
+  setHeader("Ranks shop","Style your profile with a cosmetic rank.");
+  document.getElementById("members-panel").classList.add("hidden");
+  document.getElementById("main-view").className="page-view";
+  renderShop();
+}
+
+function renderShop(){
+  const view=document.getElementById("main-view");
+  view.innerHTML=`
+    <div class="eyebrow">The collection</div>
+    <h1 class="page-title">Ranks shop</h1>
+    <p class="page-description">
+      Find a look that fits you. Every rank appears on your profile and beside your name.
+      Temporary ranks last 24 hours and cost half the permanent price.
+    </p>
+
+    <div class="coin-panel">
+      <div>
+        <div class="eyebrow">Your wallet</div>
+        <div class="coin-value">🪙 ${Number(currentUser.coins).toLocaleString()} <small>COINS</small></div>
+      </div>
+      <button class="secondary" onclick="claimDailyReward()">Claim daily reward</button>
+    </div>
+
+    <div class="cards-grid">
+      ${RANKS.map(rank=>{
+        const owned=activeShopRanks(currentUser).find(r=>r.name===rank.name);
+        const permanent=owned&&owned.expires===0;
+        return `
+          <article class="shop-card">
+            <div class="rank-symbol">${rank.icon}</div>
+            <h3>${rank.name}</h3>
+            <p>${rank.description}</p>
+            ${permanent?'<span class="shop-owned">PERMANENTLY OWNED</span>':""}
+            ${owned&&!permanent?'<span class="shop-owned">24-HOUR RANK ACTIVE</span>':""}
+            <div class="shop-price">🪙 ${rank.price.toLocaleString()} <small>PERMANENT</small></div>
+            <button class="primary" ${permanent?"disabled":""} onclick="buyRank('${rank.name}',false)">
+              ${permanent?"Already owned":"Buy permanently"}
+            </button>
+            <button class="secondary" onclick="buyRank('${rank.name}',true)">
+              24 hours · 🪙 ${(rank.price/2).toLocaleString()}
+            </button>
+          </article>`;
+      }).join("")}
+    </div>
+
+    <div class="panel-card" style="margin-top:17px">
+      <div class="eyebrow">Rank information</div>
+      <p class="muted small" style="line-height:1.7;margin-bottom:0">
+        Shop ranks are cosmetic. Moderator, Admin, and Owner are official permissions
+        and are not for sale. Only vanzabest123 and Kodak can grant official staff roles
+        or give shop ranks for free.
+      </p>
+    </div>`;
+}
+
+function buyRank(name,temporary){
+  const rank=RANKS.find(r=>r.name===name);
+  if(!rank)return;
+  const price=temporary?rank.price/2:rank.price;
+  const existing=activeShopRanks(currentUser).find(r=>r.name===name);
+
+  if(existing&&existing.expires===0&&!temporary){
+    toast("You already own this rank permanently.");
+    return;
+  }
+  if(currentUser.coins<price){
+    toast("You need more coins for this rank.");
+    return;
+  }
+  if(!confirm(`Purchase ${name} ${temporary?"for 24 hours":"permanently"} for ${price} coins?`))return;
+
+  currentUser.coins-=price;
+  grantCosmetic(currentUser,name,temporary);
+  saveDatabase();
+  toast(name+" added to your profile.");
+  renderShop();
+  updateSidebar();
+  renderMembers();
+}
+
+function grantCosmetic(user,name,temporary){
+  user.shopRanks||=[];
+  const existing=user.shopRanks.find(r=>r.name===name);
+  if(existing&&existing.expires===0)return;
+  user.shopRanks=user.shopRanks.filter(r=>r.name!==name);
+  user.shopRanks.push({
+    name,
+    expires:temporary?Date.now()+86400000:0
+  });
+  saveDatabase();
+}
+
+function claimDailyReward(){
+  const now=Date.now(),day=86400000;
+  if(currentUser.lastDailyAt&&now-currentUser.lastDailyAt<day){
+    const hours=Math.ceil((day-(now-currentUser.lastDailyAt))/3600000);
+    toast("Your next daily reward is ready in about "+hours+" hour(s).");
+    return;
+  }
+  currentUser.coins+=100;
+  currentUser.lastDailyAt=now;
+  saveDatabase();
+  toast("Daily reward claimed: +100 coins!");
+  renderShop();
+  updateSidebar();
+}
+
+/* PROFILE */
+
+function bannerStyle(user){
+  const backgrounds={
+    red:"linear-gradient(120deg,#55151f,#e43a49 53%,#271b2c)",
+    purple:"linear-gradient(120deg,#24184e,#7043a5 55%,#17172b)",
+    blue:"linear-gradient(120deg,#142d51,#277da7 55%,#171d32)",
+    gold:"linear-gradient(120deg,#543716,#b58a36 55%,#302018)",
+    dark:"linear-gradient(120deg,#08080b,#36313c 55%,#15151c)"
+  };
+  return backgrounds[user.banner]||backgrounds.red;
+}
+
+function openProfile(){
+  activePage="profile";
+  setNavActive("nav-profile");
+  setHeader("My profile","Your identity in Kodak's Space.");
+  document.getElementById("members-panel").classList.add("hidden");
+  document.getElementById("main-view").className="page-view";
+  renderProfile();
+}
+
+function renderProfile(){
+  const ranks=activeShopRanks(currentUser);
+  document.getElementById("main-view").innerHTML=`
+    <div class="eyebrow">Your identity</div>
+    <h1 class="page-title">My profile</h1>
+    <p class="page-description">Make your profile feel like yours.</p>
+
+    <div class="two-column">
+      <section class="panel-card" style="padding:0;overflow:hidden">
+        <div class="profile-banner" style="background:${bannerStyle(currentUser)}"></div>
+        <div class="profile-main">
+          <div class="profile-large-avatar">${safeText(avatarFor(currentUser))}</div>
+          <div style="padding-bottom:5px">
+            <h2>${safeText(currentUser.name)}</h2>
+            <div class="role-badges">${roleBadges(currentUser)}</div>
+          </div>
+        </div>
+        <div class="profile-info">
+          <p>${safeText(currentUser.bio||"No bio added yet.")}</p>
+          <div class="muted small">${safeText(currentUser.pronouns||"Pronouns not set")}</div>
+        </div>
+      </section>
+
+      <section class="panel-card">
+        <div class="eyebrow">Your account</div>
+        <h2 style="font-size:22px;margin:8px 0">${currentUser.coins.toLocaleString()} 🪙</h2>
+        <div class="muted small">Available coins</div>
+        <hr class="modal-divider">
+        <div class="muted small">Account rank</div>
+        <strong>${safeText(staffRole(currentUser))}</strong>
+        <hr class="modal-divider">
+        <div class="muted small">Cosmetic ranks</div>
+        <strong>${ranks.length?ranks.map(r=>safeText(r.name)).join(", "):"None yet"}</strong>
+        <button class="secondary" style="width:100%;margin-top:15px" onclick="openShop()">Browse ranks</button>
+      </section>
+    </div>
+
+    <h2 class="section-heading">Edit profile</h2>
+    <section class="panel-card">
+      <label for="edit-avatar">Profile icon</label>
+      <input id="edit-avatar" maxlength="4" value="${safeAttr(currentUser.avatar)}" placeholder="For example: 🌟">
+      <label for="edit-bio">About me</label>
+      <textarea id="edit-bio" maxlength="180" placeholder="Tell people a little about yourself...">${safeText(currentUser.bio)}</textarea>
+
+      <div class="setting-row">
+        <div>
+          <label for="edit-pronouns">Pronouns</label>
+          <input id="edit-pronouns" maxlength="30" value="${safeAttr(currentUser.pronouns)}" placeholder="Optional">
+        </div>
+        <div>
+          <label for="edit-banner">Profile banner</label>
+          <select id="edit-banner">
+            <option value="red" ${currentUser.banner==="red"?"selected":""}>Red</option>
+            <option value="purple" ${currentUser.banner==="purple"?"selected":""}>Purple</option>
+            <option value="blue" ${currentUser.banner==="blue"?"selected":""}>Blue</option>
+            <option value="gold" ${currentUser.banner==="gold"?"selected":""}>Gold</option>
+            <option value="dark" ${currentUser.banner==="dark"?"selected":""}>Dark</option>
+          </select>
+        </div>
+      </div>
+      <button class="primary" style="margin-top:15px" onclick="saveProfile()">Save changes</button>
+    </section>`;
+}
+
+function saveProfile(){
+  currentUser.avatar=document.getElementById("edit-avatar").value.trim().slice(0,4);
+  currentUser.bio=document.getElementById("edit-bio").value.trim().slice(0,180);
+  currentUser.pronouns=document.getElementById("edit-pronouns").value.trim().slice(0,30);
+  currentUser.banner=document.getElementById("edit-banner").value;
+  saveDatabase();
+  updateSidebar();
+  toast("Your profile has been updated.");
+  renderProfile();
+  renderMembers();
+}
+
+/* MEMBER PROFILES AND OWNER TOOLS */
+
+function openMember(name){
+  const user=findUser(name);
+  if(!user)return;
+
+  let controls="";
+  if(isOwner()&&!isOwner(user)){
+    controls=`
+      <hr class="modal-divider">
+      <div class="eyebrow">Owner controls</div>
+      <label for="grant-rank">Give a shop rank</label>
+      <select id="grant-rank">
+        ${RANKS.map(r=>`<option value="${r.name}">${r.icon} ${r.name}</option>`).join("")}
+      </select>
+      <label for="grant-time">Duration</label>
+      <select id="grant-time">
+        <option value="permanent">Permanent</option>
+        <option value="24h">24 hours</option>
+      </select>
+      <button class="primary" style="width:100%;margin-top:10px" onclick="ownerGrantRank('${safeAttr(user.name)}')">Grant rank for free</button>
+
+      <label for="set-staff-role">Official staff role</label>
+      <select id="set-staff-role">
+        <option value="Member" ${user.staffRole==="Member"?"selected":""}>Member</option>
+        <option value="Moderator" ${user.staffRole==="Moderator"?"selected":""}>Moderator</option>
+        <option value="Admin" ${user.staffRole==="Admin"?"selected":""}>Admin</option>
+      </select>
+      <button class="secondary" style="width:100%;margin-top:8px" onclick="ownerSetRole('${safeAttr(user.name)}')">Assign staff role</button>
+      <button class="secondary" style="width:100%;margin-top:8px" onclick="ownerRemoveRanks('${safeAttr(user.name)}')">Remove all shop ranks</button>
+      <div class="modal-actions">
+        <button class="danger" onclick="ownerModerate('kick','${safeAttr(user.name)}')">Kick</button>
+        <button class="danger" onclick="ownerModerate('ban','${safeAttr(user.name)}')">Ban</button>
+      </div>`;
+  }
+
+  modal(`
+    <div class="eyebrow">Member profile</div>
+    <div style="display:flex;align-items:center;gap:12px;margin-top:10px">
+      <div class="profile-large-avatar">${safeText(avatarFor(user))}</div>
+      <div>
+        <h2>${safeText(user.name)}</h2>
+        <div class="role-badges">${roleBadges(user)}</div>
+      </div>
+    </div>
+    <p class="muted" style="font-size:12px;line-height:1.7">${safeText(user.bio||"This member has not added a bio.")}</p>
+    <p class="small muted">${safeText(user.pronouns||"")}</p>
+    ${controls}
+    <div class="modal-actions">
+      <button class="secondary" onclick="startDM('${safeAttr(user.name)}')">Send message</button>
+    </div>`);
+}
+
+function ownerGrantRank(name){
+  if(!isOwner())return;
+  const user=findUser(name);
+  if(!user)return;
+  const rank=document.getElementById("grant-rank").value;
+  const temporary=document.getElementById("grant-time").value==="24h";
+  grantCosmetic(user,rank,temporary);
+  closeModal();
+  renderApp();
+  toast(rank+" granted to "+user.name+".");
+}
+
+function ownerSetRole(name){
+  if(!isOwner())return;
+  const user=findUser(name);
+  if(!user||isOwner(user))return;
+  const role=document.getElementById("set-staff-role").value;
+  if(!["Member","Moderator","Admin"].includes(role))return;
+  user.staffRole=role;
+  saveDatabase();
+  closeModal();
+  renderApp();
+  toast(user.name+" is now "+role+".");
+}
+
+function ownerRemoveRanks(name){
+  if(!isOwner())return;
+  const user=findUser(name);
+  if(!user)return;
+  user.shopRanks=[];
+  saveDatabase();
+  closeModal();
+  renderApp();
+  toast("Shop ranks removed from "+user.name+".");
+}
+
+function ownerModerate(action,name){
+  if(!isOwner())return;
+  if(!confirm((action==="ban"?"Ban ":"Kick ")+name+" from this server?"))return;
+  closeModal();
+  moderateMember(action,name);
+  renderMembers();
+}
+
+/* DIRECT MESSAGES */
+
+function dmKey(a,b){return[a.toLowerCase(),b.toLowerCase()].sort().join("::")}
+
+function openDMs(){
+  activePage="dms";
+  activeDMKey=null;
+  setNavActive("nav-dms");
+  setHeader("Direct messages","Your conversations.");
+  document.getElementById("members-panel").classList.add("hidden");
+  const contacts=db.users.filter(user=>user.name!==currentUser.name);
+  document.getElementById("main-view").className="page-view";
+  document.getElementById("main-view").innerHTML=`
+    <div class="eyebrow">Your inbox</div>
+    <h1 class="page-title">Direct messages</h1>
+    <p class="page-description">Choose someone from the community to open a conversation.</p>
+    <div class="cards-grid">
+      ${contacts.map(user=>`
+        <div class="panel-card">
+          <div style="display:flex;align-items:center;gap:10px">
+            <div class="avatar">${safeText(avatarFor(user))}</div>
+            <div style="min-width:0">
+              <strong style="font-size:13px">${safeText(user.name)}</strong>
+              <div class="role-badges">${roleBadges(user)}</div>
+            </div>
+          </div>
+          <button class="secondary" style="width:100%;margin-top:13px" onclick="startDM('${safeAttr(user.name)}')">Open conversation</button>
+        </div>`).join("")}
+    </div>
+    ${contacts.length?"":'<div class="empty-state"><strong>No other members yet</strong></div>'}`;
+}
+
+function startDM(name){
+  if(name.toLowerCase()===currentUser.name.toLowerCase()){
+    toast("You cannot message yourself.");
+    return;
+  }
+  const target=findUser(name);
+  if(!target)return;
+  activeDMKey=dmKey(currentUser.name,target.name);
+  activePage="dm";
+  setNavActive("nav-dms");
+  setHeader("DM · "+target.name,"A private conversation.");
+  document.getElementById("members-panel").classList.add("hidden");
+  document.getElementById("main-view").className="chat-layout";
+  document.getElementById("main-view").innerHTML=`
+    <div class="channel-heading">
+      <h2>${safeText(target.name)}</h2>
+      <p>Direct message</p>
+    </div>
+    <div id="dm-messages" class="messages"></div>
+    <div class="composer-wrap">
+      <div class="composer">
+        <textarea id="dm-input" rows="1" placeholder="Message ${safeAttr(target.name)}..."></textarea>
+        <button class="primary send-btn" onclick="sendDM()">Send</button>
+      </div>
+    </div>`;
+  renderDM();
+  closeModal();
+}
+
+function renderDM(){
+  const root=document.getElementById("dm-messages");
+  if(!root)return;
+  const messages=db.dms.filter(message=>message.key===activeDMKey);
+  root.innerHTML=messages.map(message=>`
+    <div class="message">
+      <div class="message-avatar">${safeText(avatarFor(findUser(message.user)))}</div>
+      <div class="message-body">
+        <div class="message-meta">
+          <strong class="message-name">${safeText(message.user)}</strong>
+          <span class="message-time">${new Date(message.time).toLocaleString()}</span>
+        </div>
+        <div class="message-text">${safeText(message.text)}</div>
+      </div>
+    </div>`).join("");
+  root.scrollTop=root.scrollHeight;
+}
+
+function sendDM(){
+  const input=document.getElementById("dm-input");
+  if(!input)return;
+  const text=input.value.trim();
+  if(!text)return;
+  db.dms.push({key:activeDMKey,user:currentUser.name,text,time:Date.now()});
+  input.value="";
+  saveDatabase();
+  renderDM();
+}
+
+/* GAMES */
+
+function openGames(){
+  activePage="games";
+  setNavActive("nav-games");
+  setHeader("Games","Take a break and play something.");
+  document.getElementById("members-panel").classList.add("hidden");
+  document.getElementById("main-view").className="page-view";
+  document.getElementById("main-view").innerHTML=`
+    <div class="eyebrow">Take a break</div>
+    <h1 class="page-title">Games</h1>
+    <p class="page-description">Choose a game to open it in a new tab.</p>
+    <div class="cards-grid">
+      ${GAMES.map(game=>`
+        <article class="game-card">
+          <div class="game-icon">${game.icon}</div>
+          <h3>${safeText(game.name)}</h3>
+          <p>${safeText(game.description)}</p>
+          <button class="primary" style="width:100%" onclick="openGame('${safeAttr(game.url)}')">Play game ↗</button>
+        </article>`).join("")}
+    </div>`;
+}
+
+function openGame(url){
+  if(!/^https:\/\//i.test(url))return;
+  window.open(url,"_blank","noopener,noreferrer");
+}
+
+/* OWNER CONSOLE */
+
+function openOwnerPanel(){
+  if(!isOwner()){toast("Owners only.");return}
+  activePage="owner";
+  setNavActive("nav-owner");
+  setHeader("Owner console","Manage members, ranks, and the server.");
+  document.getElementById("members-panel").classList.add("hidden");
+  document.getElementById("main-view").className="page-view";
+
+  document.getElementById("main-view").innerHTML=`
+    <div class="eyebrow">Restricted area</div>
+    <h1 class="page-title">Owner console</h1>
+    <p class="page-description">Manage Kodak's Space and its community.</p>
+
+    <div class="two-column">
+      <section class="panel-card">
+        <div class="eyebrow">Community</div>
+        <h2 style="font-size:17px">Member management</h2>
+        <p class="muted small">Choose a member to grant ranks, assign staff roles, or moderate them.</p>
+        <div style="display:grid;gap:7px;margin-top:12px">
+          ${getServer().members.map(name=>{
+            const user=findUser(name);
+            if(!user)return "";
+            return `<button class="secondary" style="text-align:left" onclick="openMember('${safeAttr(name)}')">${safeText(name)} · ${safeText(staffRole(user))}</button>`;
+          }).join("")}
+        </div>
+      </section>
+      <section class="panel-card">
+        <div class="eyebrow">Server controls</div>
+        <h2 style="font-size:17px">Server management</h2>
+        <p class="muted small">Create or delete servers and manage the community.</p>
+        <button class="primary" style="width:100%;margin-top:10px" onclick="createServer()">Create server</button>
+        <button class="danger" style="width:100%;margin-top:8px" onclick="deleteServer()">Delete current server</button>
+        <hr class="modal-divider">
+        <div class="muted small">Signed in as</div>
+        <strong>${safeText(currentUser.name)}</strong>
+      </section>
+    </div>
+
+    <h2 class="section-heading">Owner commands</h2>
+    <div class="panel-card">
+      <p class="small" style="line-height:2;color:#d0d0d8">
+        <code>/grant username rank [24h]</code><br>
+        <code>/remove-ranks username</code><br>
+        <code>/role username Member|Moderator|Admin</code><br>
+        <code>/coins username amount</code><br>
+        <code>/kick username</code> · <code>/ban username</code> · <code>/unban username</code><br>
+        <code>/announce message</code> · <code>/clear</code> · <code>/delete-server</code>
+      </p>
+      <button class="secondary" onclick="showChat()">Back to chat</button>
+    </div>`;
+}
+
+function createServer(){
+  if(!isOwner())return;
+  const name=prompt("Name your new server:");
+  if(!name||!name.trim())return;
+  const clean=name.trim().slice(0,30);
+  db.servers.push({
+    id:"server-"+Date.now(),name:clean,
+    messages:[],members:[currentUser.name],bans:[],kicked:[]
+  });
+  saveDatabase();
+  toast("Server created: "+clean);
+  openOwnerPanel();
+}
+
+function deleteServer(){
+  if(!isOwner())return;
+  if(db.servers.length<=1){
+    toast("You cannot delete the only server.");
+    return;
+  }
+  if(!confirm("Delete this server and its messages? This cannot be undone."))return;
+  const server=getServer();
+  db.servers=db.servers.filter(s=>s.id!==server.id);
+  saveDatabase();
+  toast("Server deleted.");
+  showChat();
+}
+
+/* MODALS */
+
+function modal(content){
+  document.getElementById("modal-root").innerHTML=`
+    <div class="modal-backdrop" onclick="if(event.target===this)closeModal()">
+      <section class="modal">
+        <div class="modal-top">
+          <span class="eyebrow">Kodak's Space</span>
+          <button class="icon-btn" aria-label="Close" onclick="closeModal()">×</button>
+        </div>
+        <div class="modal-content">${content}</div>
+      </section>
+    </div>`;
+}
+function closeModal(){document.getElementById("modal-root").innerHTML=""}
+
+/* UPDATE NOTICE */
+
+async function checkForUpdate(){
+  if(!/^https?:$/.test(location.protocol))return;
+  try{
+    const response=await fetch(location.href,{cache:"no-store"});
+    if(!response.ok)return;
+    const html=await response.text();
+    const match=html.match(/const APP_BUILD\s*=\s*["']([^"']+)["']/);
+    if(match&&match[1]!==APP_BUILD){
+      if(confirm("A new version of Kodak's Space is available. Restart now?")){
+        location.reload();
+      }
+    }
+  }catch(error){
+    /* The page continues normally if the update check cannot run. */
+  }
+}
+
+/* KEYBOARD + EXPIRING RANKS */
+
+document.addEventListener("keydown",event=>{
+  if(event.key==="Escape")closeModal();
+  if(event.key==="Enter"&&!event.shiftKey&&document.activeElement?.id==="message-input"){
+    event.preventDefault();sendMessage();
+  }
+  if(event.key==="Enter"&&!event.shiftKey&&document.activeElement?.id==="dm-input"){
+    event.preventDefault();sendDM();
+  }
+});
+
+setInterval(()=>{
+  if(!currentUser)return;
+  let changed=false;
+  db.users.forEach(user=>{
+    const before=(user.shopRanks||[]).length;
+    user.shopRanks=(user.shopRanks||[]).filter(rank=>rank.expires===0||rank.expires>Date.now());
+    if(before!==user.shopRanks.length)changed=true;
+  });
+  if(changed){
+    saveDatabase();
+    updateSidebar();
+    renderMembers();
+    if(activePage==="shop")renderShop();
+    if(activePage==="profile")renderProfile();
+  }
+},30000);
+
+setInterval(checkForUpdate,60000);
+</script>
+</body>
+</html>
