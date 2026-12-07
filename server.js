@@ -1,32 +1,33 @@
 
 const express = require("express");
 const path = require("path");
+const fs = require("fs");
 const http = require("http");
 
 const app = express();
 const server = http.createServer(app);
 
+const PORT = process.env.PORT || 3000;
+const publicDir = path.join(__dirname, "public");
+const indexFile = path.join(publicDir, "index.html");
+
 app.use(express.json({ limit: "1mb" }));
 
-// Health check
 app.get("/health", (req, res) => {
-  res.json({ status: "online", name: "Kodak's Space" });
+  res.json({ status: "online" });
 });
 
-// Serve website assets
-app.use("/assets", express.static(path.join(__dirname, "assets")));
-
-// Serve the main website
 app.get("/", (req, res) => {
-  res.sendFile(path.join(__dirname, "index.html"));
+  if (!fs.existsSync(indexFile)) {
+    return res.status(500).send(
+      "Kodak's Space: index.html was not found in the public folder."
+    );
+  }
+
+  res.sendFile(indexFile);
 });
 
-// Handle unknown pages
-app.use((req, res) => {
-  res.status(404).send("Page not found.");
-});
-
-const PORT = process.env.PORT || 3000;
+app.use(express.static(publicDir));
 
 server.listen(PORT, "0.0.0.0", () => {
   console.log(`Kodak's Space is running on port ${PORT}`);
